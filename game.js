@@ -134,7 +134,7 @@ const art = {
 };
 
 const items = [
-  { id: 'shirt', name: 'T-shirt', category: 'tops', slot: 'top', tone: 'pink', width: 94, fit: [119, 200, 124, 96] },
+  { id: 'shirt', name: 'T-shirt', category: 'tops', slot: 'top', tone: 'pink', width: 94 },
   { id: 'sweater', name: 'Sweater', category: 'tops', slot: 'top', tone: 'yellow', width: 103, fit: [102, 198, 156, 112], sleeves: 104 },
   { id: 'jacket', name: 'Jacket', category: 'tops', slot: 'top', tone: 'lavender', width: 102, fit: [98, 197, 164, 112], sleeves: 100 },
   { id: 'jeans', name: 'Jeans', category: 'bottoms', slot: 'bottom', tone: 'blue', width: 84, fit: [119, 280, 122, 153] },
@@ -150,10 +150,24 @@ const characters = {
   milo: {
     name: 'Milo', start: [56, 8], offset: [0, 0], outfit: {},
     bareArm: ([x, y]) => y >= 409 && y <= 511 && (x <= 519 || x >= 632),
+    shirt: {
+      neck: 'M 159 197 C 162 216 190 217 198 198',
+      body: 'C 210 198 226 201 236 214 L 256 241 L 227 256 C 227 266 225 278 232 290 Q 181 305 131 291 C 135 278 137 266 137 254 L 109 239 L 128 215 Q 137 202 159 197 Z',
+      cuffs: 'M 109 239 L 137 254 M 227 256 L 256 241',
+      seams: 'M 138 218 Q 142 234 137 254 M 220 219 Q 219 238 227 256',
+      star: [180, 244],
+    },
   },
   luna: {
     name: 'Luna', start: [69, -4], offset: [1, 4], outfit: {},
     bareArm: ([x, y]) => y >= 414 && y <= 512 && (x <= 762 || x >= 861),
+    shirt: {
+      neck: 'M 164 205 C 167 221 193 223 201 205',
+      body: 'Q 222 207 234 220 L 253 244 L 222 260 C 222 272 225 286 232 294 Q 182 307 134 294 C 139 280 142 269 141 259 L 114 244 L 133 221 Q 142 209 164 205 Z',
+      cuffs: 'M 114 244 L 141 259 M 222 260 L 253 244',
+      seams: 'M 141 225 Q 148 242 141 259 M 220 225 Q 217 242 222 260',
+      star: [183, 251],
+    },
   },
 };
 const essentials = { top: 'a top', bottom: 'bottoms', shoes: 'shoes' };
@@ -219,6 +233,55 @@ function stageSprite(id, box, { worn = false, mirrored = false, cutout } = {}) {
   return element;
 }
 
+function fittedShirt(pose, worn) {
+  const [width, height] = avatarSize;
+  const shirt = document.createElement('canvas');
+  shirt.className = 'fitted-shirt';
+  shirt.classList.toggle('worn-piece', worn);
+  shirt.setAttribute('aria-hidden', 'true');
+  shirt.width = width * 2;
+  shirt.height = height * 2;
+
+  const paint = shirt.getContext('2d');
+  const outline = new Path2D(`${pose.neck} ${pose.body}`);
+  paint.scale(2, 2);
+  paint.lineJoin = 'round';
+  paint.lineCap = 'round';
+
+  const fabric = paint.createLinearGradient(123, 0, 245, 0);
+  fabric.addColorStop(0, '#e7e9ed');
+  fabric.addColorStop(0.52, '#fffdf9');
+  fabric.addColorStop(1, '#e1e5ed');
+  paint.fillStyle = fabric;
+  paint.fill(outline);
+
+  paint.save();
+  paint.clip(outline);
+  paint.strokeStyle = '#3b83c9';
+  paint.lineWidth = 17;
+  paint.lineCap = 'butt';
+  paint.stroke(new Path2D(pose.cuffs));
+  paint.lineCap = 'round';
+  paint.lineWidth = 18;
+  paint.stroke(new Path2D(pose.neck));
+  paint.strokeStyle = '#79b1e0';
+  paint.lineWidth = 5;
+  paint.stroke(new Path2D(pose.neck));
+  paint.strokeStyle = '#49445a4d';
+  paint.lineWidth = 2;
+  paint.stroke(new Path2D(pose.seams));
+
+  paint.translate(...pose.star);
+  paint.fillStyle = '#f2ae37';
+  paint.fill(new Path2D('M 0 -13 Q 1 -14 3 -10 L 6 -5 L 12 -4 Q 15 -4 12 0 L 8 5 L 9 11 Q 9 14 6 12 L 0 9 L -6 12 Q -9 14 -9 11 L -8 5 L -13 0 Q -15 -4 -12 -4 L -6 -5 L -3 -10 Q -1 -14 0 -13 Z'));
+  paint.restore();
+
+  paint.strokeStyle = '#342320';
+  paint.lineWidth = 3.4;
+  paint.stroke(outline);
+  return shirt;
+}
+
 function clothingButton(item) {
   const button = document.createElement('button');
   button.type = 'button';
@@ -265,8 +328,13 @@ function renderOutfit(changedSlot) {
     const item = outfit[slot];
     if (!item) continue;
 
-    const [x, y, w, h] = item.fit;
     const worn = changedSlot === slot;
+    if (item.id === 'shirt') {
+      avatar.append(fittedShirt(character.shirt, worn));
+      continue;
+    }
+
+    const [x, y, w, h] = item.fit;
     avatar.append(stageSprite(item.piece || item.id, [x + dx, y + dy, w, h], { worn }));
     if (item.piece) {
       avatar.append(stageSprite(item.piece, [avatarSize[0] - x - w + dx, y + dy, w, h], { worn, mirrored: true }));
@@ -403,6 +471,10 @@ function endDrag(event) {
     drag.tile.classList.remove('is-dragging');
     document.body.classList.remove('is-dragging');
     stage.classList.remove('is-drop-ready');
+  } else if (event.type === 'pointerup' && event.pointerType === 'touch' && drag.tile.contains(event.target)) {
+    // A touch tap can follow a drag before the browser resumes dispatching click events.
+    suppressPointerClick = true;
+    tryOn(drag.item, true);
   }
   drag = null;
 }
