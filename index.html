@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6fc">
+  <title>Drag and Dress</title>
+  <meta name="description" content="A dress-up game for learning everyday clothes vocabulary.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-hanger" viewBox="0 0 24 24"><path d="M9.4 7.5a2.6 2.6 0 1 1 4.1 2.1c-.9.6-1.5 1-1.5 2.2v.7m0 0L3 17.6a1 1 0 0 0 .5 1.9h17a1 1 0 0 0 .5-1.9l-9-5.1Z"/></symbol>
+    <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 1.8m0 3h.01"/></symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.7 6.1M4 5v6h6"/></symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="m10.5 3 1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2L3.5 10l5.2-1.8L10.5 3Zm7.5 11 1 2.5 2.5 1-2.5 1L18 21l-1-2.5-2.5-1 2.5-1L18 14Z"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-shirt" viewBox="0 0 24 24"><path d="M8 4 3 7l2 5 3-1v8h8v-8l3 1 2-5-5-3a4 4 0 0 1-8 0Z"/></symbol>
+    <symbol id="icon-bottoms" viewBox="0 0 24 24"><path d="M7 4h10l2 16h-6l-1-8-1 8H5L7 4Zm0 4h10"/></symbol>
+    <symbol id="icon-shoe" viewBox="0 0 24 24"><path d="M3 15.5V11l5 1 3-5 4 5 5 2c.7.3 1 1 1 2v2H3v-2.5Zm0 0h18M12 9l-2 2m4-.5-2 2"/></symbol>
+    <symbol id="icon-hand" viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5-2a1.5 1.5 0 0 1 3 0v2-1a1.5 1.5 0 0 1 3 0v2a1.5 1.5 0 0 1 3 0v3a5 5 0 0 1-5 5h-1a5 5 0 0 1-4-2l-5-6a1.5 1.5 0 0 1 2-2l1 1"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-hanger"/></svg></span>
+        <span>Drag <span class="brand-and">and</span> Dress</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="utility-button" id="help-button" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-help"/></svg><span>How to play</span></button>
+        <button class="utility-button reset-button" id="reset-button" type="button" aria-label="Reset outfit"><svg class="icon" aria-hidden="true"><use href="#icon-reset"/></svg><span>Reset</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="game">
+    <div class="game-intro">
+      <div>
+        <h1>Let’s get dressed<span>!</span></h1>
+        <p>Drag clothes onto your character or tap an item to try it on.</p>
+      </div>
+      <div class="progress-card" aria-labelledby="progress-label">
+        <div class="progress-heading">
+          <span id="progress-label">Outfit progress</span>
+          <span id="progress-count">0 of 3</span>
+        </div>
+        <div class="progress-slots" aria-label="Outfit essentials">
+          <span class="progress-slot" data-essential="top"><svg class="icon" aria-hidden="true"><use href="#icon-shirt"/></svg>Top</span>
+          <span class="progress-slot" data-essential="bottom"><svg class="icon" aria-hidden="true"><use href="#icon-bottoms"/></svg>Bottoms</span>
+          <span class="progress-slot" data-essential="shoes"><svg class="icon" aria-hidden="true"><use href="#icon-shoe"/></svg>Shoes</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="play-area">
+      <section class="panel fitting-room" aria-labelledby="fitting-title">
+        <header class="panel-heading">
+          <h2 id="fitting-title">Fitting room</h2>
+          <div class="character-picker" role="group" aria-label="Choose a character">
+            <button class="character-button" type="button" data-character="milo" aria-pressed="true"><span class="character-portrait portrait-milo" aria-hidden="true"></span>Milo</button>
+            <button class="character-button" type="button" data-character="luna" aria-pressed="false"><span class="character-portrait portrait-luna" aria-hidden="true"></span>Luna</button>
+          </div>
+        </header>
+
+        <div class="stage" id="stage" data-character="milo">
+          <div class="stage-arch" aria-hidden="true"></div>
+          <span class="stage-star star-one" aria-hidden="true">✦</span>
+          <span class="stage-star star-two" aria-hidden="true">✧</span>
+          <span class="stage-star star-three" aria-hidden="true">✦</span>
+          <span class="stage-star star-four" aria-hidden="true">✧</span>
+          <div class="stage-floor" aria-hidden="true"></div>
+          <div class="avatar" id="avatar" role="img" aria-label="Milo in the fitting room"></div>
+          <div class="drop-label" aria-hidden="true">Drop to try on</div>
+        </div>
+
+        <button class="finish-button" id="finish-button" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-sparkles"/></svg>Finish outfit</button>
+      </section>
+
+      <section class="panel wardrobe" aria-labelledby="wardrobe-title">
+        <header class="panel-heading wardrobe-heading">
+          <span class="wardrobe-mark"><svg class="icon" aria-hidden="true"><use href="#icon-hanger"/></svg></span>
+          <h2 id="wardrobe-title">Wardrobe</h2>
+        </header>
+        <div class="filters" role="group" aria-label="Filter clothing">
+          <button type="button" data-filter="all" aria-pressed="true">All clothes</button>
+          <button type="button" data-filter="tops" aria-pressed="false">Tops</button>
+          <button type="button" data-filter="bottoms" aria-pressed="false">Bottoms</button>
+          <button type="button" data-filter="footwear" aria-pressed="false">Footwear</button>
+          <button type="button" data-filter="accessories" aria-pressed="false">Accessories</button>
+        </div>
+        <div class="clothing-grid" id="clothing-grid"></div>
+        <div class="wardrobe-hint"><svg class="icon" aria-hidden="true"><use href="#icon-hand"/></svg><p>Tap a worn item again to take it off.</p></div>
+      </section>
+    </div>
+    <p class="sr-only" id="announcement" role="status"></p>
+  </main>
+
+  <dialog class="game-dialog" id="game-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-body">
+      <form method="dialog"><button class="dialog-close" type="submit" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></form>
+      <div class="dialog-mark"><svg class="icon" aria-hidden="true"><use id="dialog-icon" href="#icon-hanger"/></svg></div>
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-message"></div>
+      <form method="dialog"><button class="finish-button" id="dialog-action" type="submit" autofocus>Back to the game</button></form>
+    </div>
+  </dialog>
+</body>
+</html>
