@@ -222,9 +222,8 @@ h2 { font: 800 1.45rem/1.2 var(--heading-font); letter-spacing: -.04em; }
 .star-four { bottom: 27%; left: 10%; font-size: 1.05rem; }
 .avatar { position: absolute; bottom: 4%; height: 89%; aspect-ratio: 360 / 500; }
 .avatar .sprite { position: absolute; }
-.avatar .fitted-shirt { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.avatar .fitted-garment { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .sprite { display: block; background-image: url('template.jpeg'); background-repeat: no-repeat; pointer-events: none; }
-.sprite.is-mirrored { transform: scaleX(-1); }
 .worn-piece { animation: try-on .21s ease-out both; }
 @keyframes try-on { from { opacity: .4; translate: 0 -4px; } to { opacity: 1; translate: 0 0; } }
 .drop-label {

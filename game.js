@@ -51,21 +51,11 @@ const art = {
     [1213, 160], [1220, 191], [1218, 204], [1206, 218], [1178, 232], [1141, 241],
     [1112, 239], [1096, 231], [1090, 224], [1069, 225], [1051, 216], [1042, 208],
   ]],
-  shoe: [1084, 136, 137, 106, [
-    [1085, 215], [1088, 202], [1110, 176], [1126, 155], [1146, 146], [1164, 148],
-    [1175, 138], [1187, 137], [1200, 143], [1212, 158], [1219, 188], [1218, 204],
-    [1206, 217], [1178, 232], [1141, 241], [1112, 239], [1096, 231], [1088, 225],
-  ]],
   socks: [1049, 319, 153, 126, [
     [1052, 409], [1055, 394], [1076, 370], [1089, 357], [1097, 326], [1101, 321],
     [1139, 329], [1143, 333], [1134, 374], [1141, 369], [1150, 338], [1156, 334],
     [1198, 343], [1200, 348], [1193, 377], [1192, 406], [1187, 418], [1170, 429],
     [1145, 442], [1121, 444], [1109, 439], [1098, 425], [1080, 431], [1061, 425], [1054, 417],
-  ]],
-  sock: [1096, 333, 106, 112, [
-    [1097, 420], [1100, 408], [1115, 391], [1136, 373], [1143, 356], [1150, 336],
-    [1156, 334], [1198, 343], [1200, 348], [1193, 377], [1192, 406], [1187, 418],
-    [1170, 429], [1145, 442], [1121, 444], [1109, 439], [1102, 432],
   ]],
   cap: [62, 468, 131, 84, [
     [64, 539], [69, 531], [88, 518], [94, 501], [100, 491], [121, 478], [143, 475],
@@ -115,63 +105,27 @@ const art = {
     [742, 376], [750, 388], [742, 389], [734, 381], [729, 369], [729, 356], [735, 335],
     [737, 323], [728, 327],
   ]],
-  miloHandLeft: [450, 450, 57, 62, [
-    [491, 450], [507, 471], [500, 490], [489, 501], [477, 511], [466, 509],
-    [457, 504], [451, 498], [455, 488], [464, 478], [456, 473], [455, 467], [461, 463], [476, 462],
-  ]],
-  miloHandRight: [650, 450, 45, 60, [
-    [663, 453], [676, 462], [685, 463], [691, 469], [683, 476], [692, 488],
-    [692, 496], [686, 504], [678, 508], [668, 503], [656, 494], [650, 480],
-  ]],
-  lunaHandLeft: [700, 451, 51, 61, [
-    [740, 455], [751, 474], [743, 491], [730, 505], [721, 510], [709, 506],
-    [701, 500], [704, 491], [714, 479], [706, 475], [706, 469], [715, 466], [730, 465],
-  ]],
-  lunaHandRight: [881, 450, 51, 63, [
-    [890, 455], [903, 464], [922, 469], [923, 475], [916, 481], [928, 490],
-    [931, 499], [922, 506], [910, 512], [897, 507], [882, 493], [881, 477],
-  ]],
 };
 
 const items = [
   { id: 'shirt', name: 'T-shirt', category: 'tops', slot: 'top', tone: 'pink', width: 94 },
-  { id: 'sweater', name: 'Sweater', category: 'tops', slot: 'top', tone: 'yellow', width: 103, fit: [102, 198, 156, 112], sleeves: 104 },
-  { id: 'jacket', name: 'Jacket', category: 'tops', slot: 'top', tone: 'lavender', width: 102, fit: [98, 197, 164, 112], sleeves: 100 },
-  { id: 'jeans', name: 'Jeans', category: 'bottoms', slot: 'bottom', tone: 'blue', width: 84, fit: [119, 280, 122, 153] },
-  { id: 'shorts', name: 'Shorts', category: 'bottoms', slot: 'bottom', tone: 'yellow', width: 94, fit: [115, 280, 130, 69] },
-  { id: 'skirt', name: 'Skirt', category: 'bottoms', slot: 'bottom', tone: 'pink', width: 96, fit: [111, 280, 138, 76] },
-  { id: 'trousers', name: 'Trousers', category: 'bottoms', slot: 'bottom', tone: 'lavender', width: 76, fit: [119, 280, 122, 154] },
-  { id: 'shoes', name: 'Shoes', category: 'footwear', slot: 'shoes', tone: 'blue', width: 101, fit: [94, 437, 72, 48], piece: 'shoe' },
-  { id: 'socks', name: 'Socks', category: 'footwear', slot: 'socks', tone: 'mint', width: 92, fit: [94, 418, 65, 67], piece: 'sock' },
-  { id: 'cap', name: 'Cap', category: 'accessories', slot: 'cap', tone: 'blue', width: 90, fit: [96, 1, 139, 73] },
+  { id: 'sweater', name: 'Sweater', category: 'tops', slot: 'top', tone: 'yellow', width: 103 },
+  { id: 'jacket', name: 'Jacket', category: 'tops', slot: 'top', tone: 'lavender', width: 102 },
+  { id: 'jeans', name: 'Jeans', category: 'bottoms', slot: 'bottom', tone: 'blue', width: 84 },
+  { id: 'shorts', name: 'Shorts', category: 'bottoms', slot: 'bottom', tone: 'yellow', width: 94 },
+  { id: 'skirt', name: 'Skirt', category: 'bottoms', slot: 'bottom', tone: 'pink', width: 96 },
+  { id: 'trousers', name: 'Trousers', category: 'bottoms', slot: 'bottom', tone: 'lavender', width: 76 },
+  { id: 'shoes', name: 'Shoes', category: 'footwear', slot: 'shoes', tone: 'blue', width: 101 },
+  { id: 'socks', name: 'Socks', category: 'footwear', slot: 'socks', tone: 'mint', width: 92 },
+  { id: 'cap', name: 'Cap', category: 'accessories', slot: 'cap', tone: 'blue', width: 90 },
 ];
 
 const characters = {
-  milo: {
-    name: 'Milo', start: [56, 8], offset: [0, 0], outfit: {},
-    bareArm: ([x, y]) => y >= 409 && y <= 511 && (x <= 519 || x >= 632),
-    shirt: {
-      neck: 'M 159 197 C 162 216 190 217 198 198',
-      body: 'C 210 198 226 201 236 214 L 256 241 L 227 256 C 227 266 225 278 232 290 Q 181 305 131 291 C 135 278 137 266 137 254 L 109 239 L 128 215 Q 137 202 159 197 Z',
-      cuffs: 'M 109 239 L 137 254 M 227 256 L 256 241',
-      seams: 'M 138 218 Q 142 234 137 254 M 220 219 Q 219 238 227 256',
-      star: [180, 244],
-    },
-  },
-  luna: {
-    name: 'Luna', start: [69, -4], offset: [1, 4], outfit: {},
-    bareArm: ([x, y]) => y >= 414 && y <= 512 && (x <= 762 || x >= 861),
-    shirt: {
-      neck: 'M 164 205 C 167 221 193 223 201 205',
-      body: 'Q 222 207 234 220 L 253 244 L 222 260 C 222 272 225 286 232 294 Q 182 307 134 294 C 139 280 142 269 141 259 L 114 244 L 133 221 Q 142 209 164 205 Z',
-      cuffs: 'M 114 244 L 141 259 M 222 260 L 253 244',
-      seams: 'M 141 225 Q 148 242 141 259 M 220 225 Q 217 242 222 260',
-      star: [183, 251],
-    },
-  },
+  milo: { name: 'Milo', start: [56, 8], outfit: {} },
+  luna: { name: 'Luna', start: [69, -4], outfit: {} },
 };
 const essentials = { top: 'a top', bottom: 'bottoms', shoes: 'shoes' };
-const layers = ['socks', 'bottom', 'shoes', 'top', 'cap'];
+const layers = ['socks', 'shoes', 'bottom', 'top', 'cap'];
 
 const grid = document.querySelector('#clothing-grid');
 const stage = document.querySelector('#stage');
@@ -208,80 +162,28 @@ function percent(value, total) {
   return `${(value / total) * 100}%`;
 }
 
-function sprite(id, cutout) {
+function sprite(id) {
   const [x, y, width, height, outline] = art[id];
   const element = document.createElement('span');
   element.className = 'sprite';
   element.setAttribute('aria-hidden', 'true');
   element.style.backgroundSize = `${percent(posterSize[0], width)} ${percent(posterSize[1], height)}`;
   element.style.backgroundPosition = `${percent(x, posterSize[0] - width)} ${percent(y, posterSize[1] - height)}`;
-  const visibleOutline = cutout ? outline.filter(point => !cutout(point)) : outline;
-  const points = visibleOutline.map(([px, py]) => `${percent(px - x, width)} ${percent(py - y, height)}`);
+  const points = outline.map(([px, py]) => `${percent(px - x, width)} ${percent(py - y, height)}`);
   element.style.clipPath = `polygon(${points.join(', ')})`;
   element.style.setProperty('--art-ratio', `${width} / ${height}`);
   element.style.setProperty('--art-aspect', width / height);
   return element;
 }
 
-function stageSprite(id, box, { worn = false, mirrored = false, cutout } = {}) {
-  const element = sprite(id, cutout);
-  const [x, y, width, height] = box;
+function characterSprite(id, [x, y]) {
+  const element = sprite(id);
+  const [, , width, height] = art[id];
   element.style.left = percent(x, avatarSize[0]);
   element.style.top = percent(y, avatarSize[1]);
   element.style.width = percent(width, avatarSize[0]);
   element.style.height = percent(height, avatarSize[1]);
-  element.classList.toggle('worn-piece', worn);
-  element.classList.toggle('is-mirrored', mirrored);
   return element;
-}
-
-function fittedShirt(pose, worn) {
-  const [width, height] = avatarSize;
-  const shirt = document.createElement('canvas');
-  shirt.className = 'fitted-shirt';
-  shirt.classList.toggle('worn-piece', worn);
-  shirt.setAttribute('aria-hidden', 'true');
-  shirt.width = width * 2;
-  shirt.height = height * 2;
-
-  const paint = shirt.getContext('2d');
-  const outline = new Path2D(`${pose.neck} ${pose.body}`);
-  paint.scale(2, 2);
-  paint.lineJoin = 'round';
-  paint.lineCap = 'round';
-
-  const fabric = paint.createLinearGradient(123, 0, 245, 0);
-  fabric.addColorStop(0, '#e7e9ed');
-  fabric.addColorStop(0.52, '#fffdf9');
-  fabric.addColorStop(1, '#e1e5ed');
-  paint.fillStyle = fabric;
-  paint.fill(outline);
-
-  paint.save();
-  paint.clip(outline);
-  paint.strokeStyle = '#3b83c9';
-  paint.lineWidth = 17;
-  paint.lineCap = 'butt';
-  paint.stroke(new Path2D(pose.cuffs));
-  paint.lineCap = 'round';
-  paint.lineWidth = 18;
-  paint.stroke(new Path2D(pose.neck));
-  paint.strokeStyle = '#79b1e0';
-  paint.lineWidth = 5;
-  paint.stroke(new Path2D(pose.neck));
-  paint.strokeStyle = '#49445a4d';
-  paint.lineWidth = 2;
-  paint.stroke(new Path2D(pose.seams));
-
-  paint.translate(...pose.star);
-  paint.fillStyle = '#f2ae37';
-  paint.fill(new Path2D('M 0 -13 Q 1 -14 3 -10 L 6 -5 L 12 -4 Q 15 -4 12 0 L 8 5 L 9 11 Q 9 14 6 12 L 0 9 L -6 12 Q -9 14 -9 11 L -8 5 L -13 0 Q -15 -4 -12 -4 L -6 -5 L -3 -10 Q -1 -14 0 -13 Z'));
-  paint.restore();
-
-  paint.strokeStyle = '#342320';
-  paint.lineWidth = 3.4;
-  paint.stroke(outline);
-  return shirt;
 }
 
 function clothingButton(item) {
@@ -311,36 +213,14 @@ grid.append(...tiles.values());
 
 function renderOutfit(...changedSlots) {
   const character = characters[selectedCharacter];
-  const { outfit, offset: [dx, dy] } = character;
-  const [, , width, height] = art[selectedCharacter];
-  const sleevePosition = outfit.top?.sleeves;
-  const cutout = sleevePosition ? character.bareArm : undefined;
-  avatar.replaceChildren(stageSprite(selectedCharacter, [...character.start, width, height], { cutout }));
+  const { outfit } = character;
+  avatar.replaceChildren(characterSprite(selectedCharacter, character.start));
   stage.dataset.character = selectedCharacter;
-
-  if (sleevePosition) {
-    const handWidth = 35;
-    avatar.append(
-      stageSprite(`${selectedCharacter}HandLeft`, [sleevePosition + dx, 279 + dy, handWidth, 42]),
-      stageSprite(`${selectedCharacter}HandRight`, [avatarSize[0] - sleevePosition - handWidth + dx, 279 + dy, handWidth, 42]),
-    );
-  }
 
   for (const slot of layers) {
     const item = outfit[slot];
     if (!item) continue;
-
-    const worn = changedSlots.includes(slot);
-    if (item.id === 'shirt') {
-      avatar.append(fittedShirt(character.shirt, worn));
-      continue;
-    }
-
-    const [x, y, w, h] = item.fit;
-    avatar.append(stageSprite(item.piece || item.id, [x + dx, y + dy, w, h], { worn }));
-    if (item.piece) {
-      avatar.append(stageSprite(item.piece, [avatarSize[0] - x - w + dx, y + dy, w, h], { worn, mirrored: true }));
-    }
+    avatar.append(fittedGarment(item.id, selectedCharacter, avatarSize, changedSlots.includes(slot)));
   }
 
   const names = layers.filter(slot => outfit[slot]).map(slot => outfit[slot].name);
