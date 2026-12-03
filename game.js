@@ -422,5 +422,53 @@ dialogWriting.addEventListener('click', () => {
   writing.focus();
 });
 
+function setupSoundtrack() {
+  const musicButton = document.querySelector('#music-button');
+  const soundtrack = document.querySelector('#soundtrack');
+  if (!musicButton || !soundtrack) return;
+
+  const musicIcon = musicButton.querySelector('use');
+  let musicEnabled = false;
+  soundtrack.volume = 0.65;
+
+  function syncMusicButton() {
+    const playing = !soundtrack.paused && !soundtrack.ended && !soundtrack.error;
+    musicButton.setAttribute('aria-pressed', String(playing));
+    musicIcon.setAttribute('href', playing ? '#icon-music-on' : '#icon-music-off');
+  }
+
+  async function playSoundtrack() {
+    if (!soundtrack.getAttribute('src') || soundtrack.error) soundtrack.src = soundtrack.dataset.src;
+    try {
+      await soundtrack.play();
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+      musicEnabled = false;
+      announcement.textContent = 'Music could not start. Tap Music to try again.';
+      syncMusicButton();
+    }
+  }
+
+  for (const event of ['play', 'pause', 'error']) {
+    soundtrack.addEventListener(event, syncMusicButton);
+  }
+  soundtrack.addEventListener('ended', () => {
+    if (musicEnabled) playSoundtrack();
+  });
+
+  musicButton.addEventListener('click', () => {
+    if (musicEnabled && (!soundtrack.paused || soundtrack.ended)) {
+      musicEnabled = false;
+      soundtrack.pause();
+      return;
+    }
+
+    musicEnabled = true;
+    playSoundtrack();
+  });
+}
+
+setupSoundtrack();
+
 progressSlots.forEach(indicator => { indicator.dataset.icon = indicator.querySelector('use').getAttribute('href'); });
 renderOutfit();

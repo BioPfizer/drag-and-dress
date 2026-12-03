@@ -15,6 +15,8 @@
     <symbol id="icon-hanger" viewBox="0 0 24 24"><path d="M9.4 7.5a2.6 2.6 0 1 1 4.1 2.1c-.9.6-1.5 1-1.5 2.2v.7m0 0L3 17.6a1 1 0 0 0 .5 1.9h17a1 1 0 0 0 .5-1.9l-9-5.1Z"/></symbol>
     <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 1.8m0 3h.01"/></symbol>
     <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.7 6.1M4 5v6h6"/></symbol>
+    <symbol id="icon-music-on" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3V9Zm13 0a4.2 4.2 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="icon-music-off" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3V9Zm13.5 1 4 4m0-4-4 4"/></symbol>
     <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="m10.5 3 1.8 5.2 5.2 1.8-5.2 1.8-1.8 5.2-1.8-5.2L3.5 10l5.2-1.8L10.5 3Zm7.5 11 1 2.5 2.5 1-2.5 1L18 21l-1-2.5-2.5-1 2.5-1L18 14Z"/></symbol>
     <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="icon-shirt" viewBox="0 0 24 24"><path d="M8 4 3 7l2 5 3-1v8h8v-8l3 1 2-5-5-3a4 4 0 0 1-8 0Z"/></symbol>
@@ -33,6 +35,7 @@
         <span>Drag <span class="brand-and">and</span> Dress</span>
       </div>
       <div class="topbar-actions">
+        <button class="utility-button music-button" id="music-button" type="button" aria-label="Music" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-music-off"/></svg><span>Music</span></button>
         <button class="utility-button" id="help-button" type="button" aria-label="How to play"><svg class="icon" aria-hidden="true"><use href="#icon-help"/></svg><span>How to play</span></button>
         <button class="utility-button reset-button" id="reset-button" type="button" aria-label="Reset outfit"><svg class="icon" aria-hidden="true"><use href="#icon-reset"/></svg><span>Reset</span></button>
       </div>
@@ -125,5 +128,6 @@
       <button class="utility-button dialog-writing" id="dialog-writing" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#icon-pencil"/></svg>Write about it</button>
     </div>
   </dialog>
+  <audio id="soundtrack" data-src="soundtrack.mp3" preload="none"></audio>
 </body>
 </html>

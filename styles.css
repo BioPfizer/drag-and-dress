@@ -100,6 +100,7 @@ p, h1, h2 { margin: 0; }
 }
 .utility-button .icon { width: 18px; height: 18px; }
 .utility-button:hover { background: #fff; color: var(--accent-dark); }
+.music-button[aria-pressed="true"] { border-color: #9eaff6; background: #dfe8ff; color: var(--accent-dark); }
 
 .game { padding-block: 27px 34px; }
 .game-intro {
@@ -516,8 +517,8 @@ body.is-dragging { cursor: grabbing; user-select: none; }
 
 @media (max-width: 430px) {
   .topbar-inner, .game { width: calc(100% - 28px); }
-  .reset-button { width: 44px; }
-  .reset-button span { display: none; }
+  .topbar-actions .utility-button { width: 44px; }
+  .topbar-actions .utility-button span { display: none; }
   .clothing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .wardrobe-mark { width: 35px; height: 35px; }
   .heading-with-icon { gap: 7px; }
@@ -527,8 +528,9 @@ body.is-dragging { cursor: grabbing; user-select: none; }
 }
 
 @media (max-width: 340px) {
-  #help-button { width: 44px; }
-  #help-button span { display: none; }
+  .topbar-inner { gap: 8px; }
+  .brand { font-size: 1.06rem; gap: 5px; }
+  .brand-mark { width: 32px; height: 32px; }
   .wardrobe-mark { display: none; }
   .character-button { padding-inline: 3px 5px; }
 }
