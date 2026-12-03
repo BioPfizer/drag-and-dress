@@ -186,6 +186,8 @@ const dialogTitle = document.querySelector('#dialog-title');
 const dialogMessage = document.querySelector('#dialog-message');
 const dialogIcon = document.querySelector('#dialog-icon');
 const dialogAction = document.querySelector('#dialog-action');
+const dialogWriting = document.querySelector('#dialog-writing');
+const writing = document.querySelector('#outfit-writing');
 
 let selectedCharacter = 'milo';
 let drag = null;
@@ -307,7 +309,7 @@ function clothingButton(item) {
 const tiles = new Map(items.map(item => [item.id, clothingButton(item)]));
 grid.append(...tiles.values());
 
-function renderOutfit(changedSlot) {
+function renderOutfit(...changedSlots) {
   const character = characters[selectedCharacter];
   const { outfit, offset: [dx, dy] } = character;
   const [, , width, height] = art[selectedCharacter];
@@ -328,7 +330,7 @@ function renderOutfit(changedSlot) {
     const item = outfit[slot];
     if (!item) continue;
 
-    const worn = changedSlot === slot;
+    const worn = changedSlots.includes(slot);
     if (item.id === 'shirt') {
       avatar.append(fittedShirt(character.shirt, worn));
       continue;
@@ -369,6 +371,23 @@ function tryOn(item, toggle) {
   renderOutfit(item.slot);
 }
 
+function randomizeOutfit() {
+  const character = characters[selectedCharacter];
+  const outfit = {};
+
+  for (const slot of layers) {
+    if (!Object.hasOwn(essentials, slot) && Math.random() < 0.5) continue;
+
+    const options = items.filter(item => item.slot === slot);
+    const choices = options.length > 1 ? options.filter(item => item !== character.outfit[slot]) : options;
+    outfit[slot] = choices[Math.floor(Math.random() * choices.length)];
+  }
+
+  character.outfit = outfit;
+  renderOutfit(...layers);
+  announcement.textContent = `New outfit for ${character.name}!`;
+}
+
 function setFilter(category) {
   for (const item of items) tiles.get(item.id).hidden = category !== 'all' && item.category !== category;
   filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.filter === category));
@@ -379,11 +398,12 @@ function itemAt(target) {
   return items.find(item => item.id === id);
 }
 
-function showDialog(title, message, image, action) {
+function showDialog(title, message, image, action, offerWriting = false) {
   dialogTitle.textContent = title;
   dialogMessage.replaceChildren(message);
   dialogIcon.setAttribute('href', `#icon-${image}`);
   dialogAction.textContent = action;
+  dialogWriting.hidden = !offerWriting;
   dialog.showModal();
 }
 
@@ -393,6 +413,7 @@ function showHelp() {
     'Choose Milo or Luna in the fitting room.',
     'Drag a garment onto the character. You can also tap it or select it with the keyboard.',
     'Add a top, bottoms, and shoes, then press Finish outfit. Socks and a cap are extras.',
+    'Try Random outfit for a surprise, then write about what your character is wearing.',
   ]) {
     const line = document.createElement('li');
     line.textContent = step;
@@ -423,7 +444,7 @@ function finishOutfit() {
     outfitList.append(label);
   }
   message.append(line, outfitList);
-  showDialog('Outfit complete!', message, 'sparkles', 'Keep styling');
+  showDialog('Outfit complete!', message, 'sparkles', 'Keep styling', true);
 }
 
 function overStage(x, y) {
@@ -515,6 +536,11 @@ document.querySelector('#reset-button').addEventListener('click', () => {
 });
 document.querySelector('#help-button').addEventListener('click', showHelp);
 document.querySelector('#finish-button').addEventListener('click', finishOutfit);
+document.querySelector('#random-button').addEventListener('click', randomizeOutfit);
+dialogWriting.addEventListener('click', () => {
+  dialog.close();
+  writing.focus();
+});
 
 progressSlots.forEach(indicator => { indicator.dataset.icon = indicator.querySelector('use').getAttribute('href'); });
 renderOutfit();
