@@ -23,7 +23,7 @@ Use your own GitHub account. Anyone can play the game. To upload changes directl
 1. In GitHub Desktop, choose **File → Clone Repository**, then select the **URL** tab.
 2. Paste `https://github.com/BioPfizer/drag-and-dress.git`.
 3. Choose a location you can find again, such as your Documents folder, and click **Clone**. Cloning creates a working copy on your computer.
-4. Open the resulting `drag-and-dress` folder in Codex. Follow the [project guide](README.md) to start a change.
+4. Open the resulting `drag-and-dress` folder in Codex. Follow the [project guide](PROJECT-GUIDE.md) to start a change.
 
 If GitHub Desktop asks you to create a fork when you upload your work, check which account it is using and confirm that you accepted the invitation. A fork is a separate copy on GitHub.
 
